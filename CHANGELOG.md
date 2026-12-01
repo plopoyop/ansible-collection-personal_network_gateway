@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.2](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.1.2) (2026-11-28)
+## [0.1.2](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.1.2) (2026-12-01)
 
 [Full Changelog](https://github.com/plopoyop/ansible-collection-personal_network_gateway/compare/0.1.1...0.1.2)
 
@@ -8,6 +8,10 @@
 
 - feat\(ci\)!: Update renovatebot/github-action action \(v46.3.15 → v48.0.0\) [\#6](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/6) ([plopoyop](https://github.com/plopoyop))
 - fix\(ci\): update renovatebot/github-action action \(v46.3.14 → v46.3.15\) [\#5](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/5) ([plopoyop](https://github.com/plopoyop))
+
+**Merged pull requests:**
+
+- fix\(deps\): update git \(2.56.0 → 2.56.1\) [\#7](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/7) ([plopoyop](https://github.com/plopoyop))
 
 ## [0.1.1](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.1.1) (2026-11-24)
 
