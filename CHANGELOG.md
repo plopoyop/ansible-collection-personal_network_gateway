@@ -13,6 +13,7 @@
 
 **Merged pull requests:**
 
+- feat\(deps\): update podman \(6.1.4 → 6.2.1\) [\#10](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/10) ([plopoyop](https://github.com/plopoyop))
 - fix\(deps\): update git \(2.56.0 → 2.56.1\) [\#7](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/7) ([plopoyop](https://github.com/plopoyop))
 
 ## [0.1.1](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.1.1) (2026-11-24)
