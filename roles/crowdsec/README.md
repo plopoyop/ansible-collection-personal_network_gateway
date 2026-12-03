@@ -23,6 +23,7 @@ Install & configure CrowdSec and its firewall bouncer from the official reposito
   - [crowdsec_service_enabled](#crowdsec_service_enabled)
   - [crowdsec_service_state](#crowdsec_service_state)
   - [crowdsec_whitelist_cidrs](#crowdsec_whitelist_cidrs)
+  - [crowdsec_whitelist_expressions](#crowdsec_whitelist_expressions)
   - [crowdsec_whitelist_ips](#crowdsec_whitelist_ips)
 - [Dependencies](#dependencies)
 - [License](#license)
@@ -274,6 +275,29 @@ e.g. the LAN and VPN
 
 ```YAML
 crowdsec_whitelist_cidrs: []
+```
+
+### crowdsec_whitelist_expressions
+
+CrowdSec expressions whose matching events are ignored by every scenario
+(local whitelist parser only, not the allowlist), e.g. legitimate bursts of
+an application. Keep them as narrow as possible.
+
+**_Type:_** list<br />
+
+#### Default value
+
+```YAML
+crowdsec_whitelist_expressions: []
+```
+
+#### Example usage
+
+```YAML
+crowdsec_whitelist_expressions:
+  - "evt.Meta.target_fqdn == 'photos.example.com'
+    && evt.Meta.http_path matches '^/photos/[0-9a-f]{64}[?]thumb$'
+    && evt.Meta.http_status in ['200', '304']"
 ```
 
 ### crowdsec_whitelist_ips

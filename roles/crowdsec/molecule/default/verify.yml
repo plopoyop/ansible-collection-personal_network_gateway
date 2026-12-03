@@ -47,6 +47,36 @@
             | selectattr('local_path', 'search', 'ansible-whitelist') | list | length == 1"
         quiet: true
 
+    - name: "Explain sample Caddy lines"
+      ansible.builtin.shell:
+        cmd: "set -o pipefail; printf '%s\\n' \"$LINE\" > /tmp/explain.log && cscli explain --type caddy --file /tmp/explain.log"
+        executable: "/bin/bash"
+      environment:
+        LINE: "{{ item.line }}"
+      loop:
+        - name: "thumbnail"
+          line: '{"level":"info","ts":1796106143.5485425,"logger":"http.log.access","msg":"handled request","request":{"remote_ip":"198.51.100.7","remote_port":"57102","client_ip":"198.51.100.7","proto":"HTTP/2.0","method":"GET","host":"photos.example.com","uri":"/photos/3a1bf1fb8daa6bcf9aa28fe7f5ed8cc93fd9757dcef2f561291da39bd2410a0b?thumb","headers":{"User-Agent":["Mozilla/5.0"]}},"bytes_read":0,"user_id":"","duration":0.02,"size":23694,"status":200}'
+          whitelisted: true
+        - name: "missing-thumbnail"
+          line: '{"level":"info","ts":1796106143.5485425,"logger":"http.log.access","msg":"handled request","request":{"remote_ip":"198.51.100.7","remote_port":"57102","client_ip":"198.51.100.7","proto":"HTTP/2.0","method":"GET","host":"photos.example.com","uri":"/photos/3a1bf1fb8daa6bcf9aa28fe7f5ed8cc93fd9757dcef2f561291da39bd2410a0b?thumb","headers":{"User-Agent":["Mozilla/5.0"]}},"bytes_read":0,"user_id":"","duration":0.02,"size":23694,"status":404}'
+          whitelisted: false
+        - name: "other-path"
+          line: '{"level":"info","ts":1796106143.5485425,"logger":"http.log.access","msg":"handled request","request":{"remote_ip":"198.51.100.7","remote_port":"57102","client_ip":"198.51.100.7","proto":"HTTP/2.0","method":"GET","host":"photos.example.com","uri":"/photos/3a1bf1fb8daa6bcf9aa28fe7f5ed8cc93fd9757dcef2f561291da39bd2410a0b","headers":{"User-Agent":["Mozilla/5.0"]}},"bytes_read":0,"user_id":"","duration":0.02,"size":23694,"status":200}'
+          whitelisted: false
+      loop_control:
+        label: "{{ item.name }}"
+      register: verify_explain
+      changed_when: false
+
+    - name: "Check only the expected lines are whitelisted"
+      ansible.builtin.assert:
+        that:
+          - "('ignored by whitelist' in item.stdout) == item.item.whitelisted"
+        quiet: true
+      loop: "{{ verify_explain.results }}"
+      loop_control:
+        label: "{{ item.item.name }}"
+
     - name: "Inspect the allowlist"
       ansible.builtin.command:
         cmd: "cscli allowlists inspect ansible -o json"
@@ -124,6 +154,7 @@
         crowdsec_firewall_bouncer_restart_with: ""
         crowdsec_whitelist_ips: []
         crowdsec_whitelist_cidrs: []
+        crowdsec_whitelist_expressions: []
 
     - name: "Stat files that must be gone"
       ansible.builtin.stat:

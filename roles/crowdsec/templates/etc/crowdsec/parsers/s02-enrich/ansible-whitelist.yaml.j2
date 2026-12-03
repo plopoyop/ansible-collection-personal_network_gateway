@@ -1,10 +1,11 @@
 # {{ ansible_managed }}
 {{ {
   "name": "plopoyop/ansible-whitelist",
-  "description": "Addresses never banned (crowdsec_whitelist_ips / crowdsec_whitelist_cidrs)",
+  "description": "Events never banned (crowdsec_whitelist_ips / _cidrs / _expressions)",
   "whitelist": {
     "reason": "whitelisted by Ansible",
     "ip": crowdsec_whitelist_ips,
     "cidr": crowdsec_whitelist_cidrs,
+    "expression": crowdsec_whitelist_expressions,
   },
 } | to_nice_yaml(indent=2) }}

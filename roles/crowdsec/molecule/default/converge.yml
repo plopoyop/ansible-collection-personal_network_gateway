@@ -21,6 +21,10 @@
       - "203.0.113.9"
     crowdsec_whitelist_cidrs:
       - "192.0.2.0/24"
+    crowdsec_whitelist_expressions:
+      - "evt.Meta.target_fqdn == 'photos.example.com'
+        && evt.Meta.http_path matches '^/photos/[0-9a-f]{64}[?]thumb$'
+        && evt.Meta.http_status in ['200', '304']"
     crowdsec_firewall_bouncer_restart_with: "nftables.service"
     crowdsec_firewall_bouncer_config:
       update_frequency: "5s"

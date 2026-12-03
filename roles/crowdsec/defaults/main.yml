@@ -94,6 +94,19 @@ crowdsec_whitelist_ips: []
 # e.g. the LAN and VPN
 crowdsec_whitelist_cidrs: []
 
+# @var crowdsec_whitelist_expressions
+# @var crowdsec_whitelist_expressions:type: list
+# @var crowdsec_whitelist_expressions:description: >
+# CrowdSec expressions whose matching events are ignored by every scenario
+# (local whitelist parser only, not the allowlist), e.g. legitimate bursts of
+# an application. Keep them as narrow as possible.
+# @var crowdsec_whitelist_expressions:example: >
+# crowdsec_whitelist_expressions:
+#   - "evt.Meta.target_fqdn == 'photos.example.com'
+#     && evt.Meta.http_path matches '^/photos/[0-9a-f]{64}[?]thumb$'
+#     && evt.Meta.http_status in ['200', '304']"
+crowdsec_whitelist_expressions: []
+
 # @var crowdsec_firewall_bouncer_enabled
 # @var crowdsec_firewall_bouncer_enabled:type: boolean
 # @var crowdsec_firewall_bouncer_enabled:description: >
