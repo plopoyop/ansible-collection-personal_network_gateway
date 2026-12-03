@@ -6,6 +6,7 @@
 
 ## ⚙️ Dependencies
 
+- fix\(deps\): update adguardteam/adguardhome \(v1.0.0 → v1.0.1\) [\#9](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/9) ([plopoyop](https://github.com/plopoyop))
 - fix\(ci\): update renovatebot/github-action action \(v48.0.0 → v48.0.1\) [\#8](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/8) ([plopoyop](https://github.com/plopoyop))
 - feat\(ci\)!: Update renovatebot/github-action action \(v46.3.15 → v48.0.0\) [\#6](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/6) ([plopoyop](https://github.com/plopoyop))
 - fix\(ci\): update renovatebot/github-action action \(v46.3.14 → v46.3.15\) [\#5](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/5) ([plopoyop](https://github.com/plopoyop))
