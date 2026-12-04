@@ -26,3 +26,6 @@ crowdsec_allowlist_values: "{{ crowdsec_whitelist_ips + crowdsec_whitelist_cidrs
 
 # cscli is missing in check mode on a host where CrowdSec is not installed yet.
 crowdsec_cscli_available: "{{ not ansible_check_mode or 'crowdsec' in ansible_facts['packages'] }}"
+
+# Entries of the local whitelist parser: written when at least one is set.
+crowdsec_whitelist_entries: "{{ crowdsec_whitelist_ips + crowdsec_whitelist_cidrs + crowdsec_whitelist_expressions }}"
