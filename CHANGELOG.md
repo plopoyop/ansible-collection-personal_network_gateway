@@ -1,8 +1,12 @@
 # Changelog
 
-## [0.1.2](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.1.2) (2026-12-04)
+## [0.2.0](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.2.0) (2026-12-04)
 
-[Full Changelog](https://github.com/plopoyop/ansible-collection-personal_network_gateway/compare/0.1.1...0.1.2)
+[Full Changelog](https://github.com/plopoyop/ansible-collection-personal_network_gateway/compare/0.1.1...0.2.0)
+
+## 🚀 New Features
+
+- feat\(crowdsec\): whitelist events by CrowdSec expression [\#11](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/11) ([plopoyop](https://github.com/plopoyop))
 
 ## ⚙️ Dependencies
 
