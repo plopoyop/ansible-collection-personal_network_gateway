@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.2.1) (2026-12-08)
+
+[Full Changelog](https://github.com/plopoyop/ansible-collection-personal_network_gateway/compare/0.2.0...0.2.1)
+
+## ⚙️ Dependencies
+
+- fix\(deps\): update adguardteam/adguardhome \(v1.0.1 → v1.0.2\) [\#13](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/13) ([plopoyop](https://github.com/plopoyop))
+
 ## [0.2.0](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.2.0) (2026-12-04)
 
 [Full Changelog](https://github.com/plopoyop/ansible-collection-personal_network_gateway/compare/0.1.1...0.2.0)
