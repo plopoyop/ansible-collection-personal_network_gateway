@@ -165,7 +165,7 @@ AdGuard Home version to install (without the leading "v")
 #### Default value
 
 ```YAML
-adguardhome_version: 1.0.1
+adguardhome_version: 1.0.2
 ```
 
 ### adguardhome_web_address
