@@ -4,6 +4,10 @@
 
 [Full Changelog](https://github.com/plopoyop/ansible-collection-personal_network_gateway/compare/0.2.1...0.2.2)
 
+## 🐛 Bug Fixes
+
+- fix\(lint\): prefix the molecule variables with the role name [\#17](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/17) ([plopoyop](https://github.com/plopoyop))
+
 ## ⚙️ Dependencies
 
 - fix\(ci\): update renovatebot/github-action action \(v48.0.1 → v48.0.2\) [\#15](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/15) ([plopoyop](https://github.com/plopoyop))
