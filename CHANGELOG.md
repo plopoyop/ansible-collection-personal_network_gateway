@@ -10,6 +10,7 @@
 
 ## ⚙️ Dependencies
 
+- feat\(deps\): update devbox packages [\#18](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/18) ([plopoyop](https://github.com/plopoyop))
 - fix\(ci\): update renovatebot/github-action action \(v48.0.1 → v48.0.2\) [\#15](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/15) ([plopoyop](https://github.com/plopoyop))
 
 **Merged pull requests:**
