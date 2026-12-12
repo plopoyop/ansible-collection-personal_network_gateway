@@ -30,12 +30,12 @@
     - name: "Check install"
       ansible.builtin.stat:
         path: "/opt/zoraxy/zoraxy"
-      register: "st_bin"
+      register: "zoraxy_st_bin"
 
     - name: "Check service config file"
       ansible.builtin.stat:
         path: "/etc/default/zoraxy.conf"
-      register: "st_service_config"
+      register: "zoraxy_st_service_config"
 
     - name: "Gather facts on listening ports"
       community.general.listen_ports_facts:
@@ -46,8 +46,8 @@
           - not zoraxy_group_check.changed
           - not zoraxy_user_check.changed
           - not zoraxy_service.changed
-          - st_bin.stat.mode == "0750"
-          - st_service_config.stat.mode == "0640"
+          - zoraxy_st_bin.stat.mode == "0750"
+          - zoraxy_st_service_config.stat.mode == "0640"
           - (ansible_facts.tcp_listen | selectattr('port', 'equalto', 8000) | length ) > 0
         success_msg: "All assertions passed!"
         fail_msg: "Some assertions failed!"

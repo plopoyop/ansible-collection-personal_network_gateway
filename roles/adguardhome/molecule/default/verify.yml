@@ -29,7 +29,7 @@
     - name: "Stat configuration file"
       ansible.builtin.stat:
         path: "/opt/adguardhome/etc/AdGuardHome.yaml"
-      register: "st_config"
+      register: "adguardhome_st_config"
 
     - name: "Wait for the DNS server"
       ansible.builtin.wait_for:
@@ -61,8 +61,8 @@
           - not adguardhome_user_check.changed
           - not adguardhome_service_check.changed
           - "('v' ~ adguardhome_version) in adguardhome_version_check.stdout"
-          - st_config.stat.mode == "0600"
-          - st_config.stat.pw_name == "adguardu"
+          - adguardhome_st_config.stat.mode == "0600"
+          - adguardhome_st_config.stat.pw_name == "adguardu"
           - adguardhome_dig.stdout | trim == "192.0.2.10"
           - adguardhome_status.json.running
           - adguardhome_status.json.dns_port == 53
