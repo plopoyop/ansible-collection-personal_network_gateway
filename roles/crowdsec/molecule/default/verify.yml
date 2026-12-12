@@ -21,29 +21,29 @@
     - name: "List bouncers"
       ansible.builtin.command:
         cmd: "cscli bouncers list -o json"
-      register: verify_bouncers
+      register: crowdsec_verify_bouncers
       changed_when: false
 
     - name: "List collections and scenarios"
       ansible.builtin.command:
         cmd: "cscli {{ item }} list -o json"
       loop: ["collections", "scenarios"]
-      register: verify_hub
+      register: crowdsec_verify_hub
       changed_when: false
 
     - name: "List parsers in use"
       ansible.builtin.command:
         cmd: "cscli parsers list -o json"
-      register: verify_parsers
+      register: crowdsec_verify_parsers
       changed_when: false
 
     - name: "Check bouncer, hub items, acquisition and whitelist"
       ansible.builtin.assert:
         that:
-          - verify_bouncers.stdout | from_json | length == 1
-          - "'crowdsecurity/caddy' in (verify_hub.results[0].stdout | from_json).collections | map(attribute='name')"
-          - "'crowdsecurity/http-probing' in (verify_hub.results[1].stdout | from_json).scenarios | map(attribute='name')"
-          - "(verify_parsers.stdout | from_json).parsers | selectattr('local_path', 'defined')
+          - crowdsec_verify_bouncers.stdout | from_json | length == 1
+          - "'crowdsecurity/caddy' in (crowdsec_verify_hub.results[0].stdout | from_json).collections | map(attribute='name')"
+          - "'crowdsecurity/http-probing' in (crowdsec_verify_hub.results[1].stdout | from_json).scenarios | map(attribute='name')"
+          - "(crowdsec_verify_parsers.stdout | from_json).parsers | selectattr('local_path', 'defined')
             | selectattr('local_path', 'search', 'ansible-whitelist') | list | length == 1"
         quiet: true
 
@@ -65,7 +65,7 @@
           whitelisted: false
       loop_control:
         label: "{{ item.name }}"
-      register: verify_explain
+      register: crowdsec_verify_explain
       changed_when: false
 
     - name: "Check only the expected lines are whitelisted"
@@ -73,20 +73,20 @@
         that:
           - "('ignored by whitelist' in item.stdout) == item.item.whitelisted"
         quiet: true
-      loop: "{{ verify_explain.results }}"
+      loop: "{{ crowdsec_verify_explain.results }}"
       loop_control:
         label: "{{ item.item.name }}"
 
     - name: "Inspect the allowlist"
       ansible.builtin.command:
         cmd: "cscli allowlists inspect ansible -o json"
-      register: verify_allowlist
+      register: crowdsec_verify_allowlist
       changed_when: false
 
     - name: "Check the allowlist content"
       ansible.builtin.assert:
         that:
-          - (verify_allowlist.stdout | from_json)['items'] | map(attribute='value') | sort == ["192.0.2.0/24", "203.0.113.9"]
+          - (crowdsec_verify_allowlist.stdout | from_json)['items'] | map(attribute='value') | sort == ["192.0.2.0/24", "203.0.113.9"]
         quiet: true
 
     - name: "Ban a test address"
@@ -97,8 +97,8 @@
     - name: "Wait for the bouncer to push it to nftables"
       ansible.builtin.command:
         cmd: "nft list ruleset"
-      register: verify_nft
-      until: "'198.51.100.7' in verify_nft.stdout"
+      register: crowdsec_verify_nft
+      until: "'198.51.100.7' in crowdsec_verify_nft.stdout"
       retries: 12
       delay: 5
       changed_when: false
@@ -112,8 +112,8 @@
     - name: "Wait for the ban to be back in nftables"
       ansible.builtin.command:
         cmd: "nft list ruleset"
-      register: verify_nft_reload
-      until: "'198.51.100.7' in verify_nft_reload.stdout"
+      register: crowdsec_verify_nft_reload
+      until: "'198.51.100.7' in crowdsec_verify_nft_reload.stdout"
       retries: 12
       delay: 5
       changed_when: false
@@ -137,8 +137,8 @@
 
     - name: "Wait for the bouncer to be back"
       ansible.builtin.service_facts:
-      register: verify_bouncer_back
-      until: verify_bouncer_back.ansible_facts.services['crowdsec-firewall-bouncer.service'].state == "running"
+      register: crowdsec_verify_bouncer_back
+      until: crowdsec_verify_bouncer_back.ansible_facts.services['crowdsec-firewall-bouncer.service'].state == "running"
       retries: 12
       delay: 5
 
@@ -164,23 +164,23 @@
         - "/etc/systemd/system/nftables.service.d/crowdsec-firewall-bouncer.conf"
         - "/etc/systemd/system/crowdsec-firewall-bouncer.service.d/ansible-restart-with.conf"
         - "/etc/crowdsec/parsers/s02-enrich/ansible-whitelist.yaml"
-      register: verify_removed
+      register: crowdsec_verify_removed
 
     - name: "Check removed files"
       ansible.builtin.assert:
         that:
-          - verify_removed.results | selectattr('stat.exists') | list | length == 0
-        fail_msg: "{{ verify_removed.results | selectattr('stat.exists') | map(attribute='item') | list }}"
+          - crowdsec_verify_removed.results | selectattr('stat.exists') | list | length == 0
+        fail_msg: "{{ crowdsec_verify_removed.results | selectattr('stat.exists') | map(attribute='item') | list }}"
         quiet: true
 
     - name: "List allowlists after removal"
       ansible.builtin.command:
         cmd: "cscli allowlists list -o json"
-      register: verify_allowlists_after
+      register: crowdsec_verify_allowlists_after
       changed_when: false
 
     - name: "Check the allowlist was deleted"
       ansible.builtin.assert:
         that:
-          - (verify_allowlists_after.stdout | from_json | default([], true)) | selectattr('name', 'equalto', 'ansible') | list | length == 0
+          - (crowdsec_verify_allowlists_after.stdout | from_json | default([], true)) | selectattr('name', 'equalto', 'ansible') | list | length == 0
         quiet: true
