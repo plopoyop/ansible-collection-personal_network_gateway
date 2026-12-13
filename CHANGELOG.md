@@ -15,6 +15,7 @@
 
 **Merged pull requests:**
 
+- feat\(deps\): update python314packages.ansible \(15.0.0 → 15.1.0\) [\#20](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/20) ([plopoyop](https://github.com/plopoyop))
 - fix\(deps\): update ansible-lint \(26.11.0 → 26.11.1\) [\#19](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/19) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\)!: Update devbox packages \(major\) [\#16](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/16) ([plopoyop](https://github.com/plopoyop))
 
