@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.2.2](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.2.2) (2026-12-12)
+## [0.2.2](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.2.2) (2026-12-13)
 
 [Full Changelog](https://github.com/plopoyop/ansible-collection-personal_network_gateway/compare/0.2.1...0.2.2)
 
@@ -15,6 +15,7 @@
 
 **Merged pull requests:**
 
+- fix\(deps\): update ansible-lint \(26.11.0 → 26.11.1\) [\#19](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/19) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\)!: Update devbox packages \(major\) [\#16](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/16) ([plopoyop](https://github.com/plopoyop))
 
 ## [0.2.1](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.2.1) (2026-12-08)
