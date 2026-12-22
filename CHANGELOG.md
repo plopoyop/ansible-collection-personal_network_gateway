@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.2.2](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.2.2) (2026-12-17)
+## [0.2.2](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.2.2) (2026-12-22)
 
 [Full Changelog](https://github.com/plopoyop/ansible-collection-personal_network_gateway/compare/0.2.1...0.2.2)
 
@@ -10,6 +10,7 @@
 
 ## ⚙️ Dependencies
 
+- fix\(deps\): update adguardteam/adguardhome \(v1.0.2 → v1.0.3\) [\#24](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/24) ([plopoyop](https://github.com/plopoyop))
 - fix\(ci\): update renovatebot/github-action action \(v48.0.2 → v48.0.3\) [\#23](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/23) ([plopoyop](https://github.com/plopoyop))
 - fix\(ci\): update softprops/action-gh-release action \(v3.0.5 → v3.0.6\) [\#21](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/21) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update devbox packages [\#18](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/18) ([plopoyop](https://github.com/plopoyop))
