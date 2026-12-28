@@ -1,11 +1,12 @@
 # Changelog
 
-## [0.2.3](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.2.3) (2026-12-24)
+## [0.2.3](https://github.com/plopoyop/ansible-collection-personal_network_gateway/tree/0.2.3) (2026-12-28)
 
 [Full Changelog](https://github.com/plopoyop/ansible-collection-personal_network_gateway/compare/0.2.2...0.2.3)
 
 ## ⚙️ Dependencies
 
+- fix\(ci\): update softprops/action-gh-release action \(v3.1.0 → v3.1.1\) [\#27](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/27) ([plopoyop](https://github.com/plopoyop))
 - fix\(ci\): update renovatebot/github-action action \(v48.0.3 → v48.0.4\) [\#26](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/26) ([plopoyop](https://github.com/plopoyop))
 - feat\(ci\): update softprops/action-gh-release action \(v3.0.6 → v3.1.0\) [\#25](https://github.com/plopoyop/ansible-collection-personal_network_gateway/pull/25) ([plopoyop](https://github.com/plopoyop))
 
